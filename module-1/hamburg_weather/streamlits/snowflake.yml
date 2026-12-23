@@ -1,0 +1,23 @@
+definition_version: 2
+entities:
+  streamlit_app:
+    type: streamlit
+    meta:
+      use_mixins:
+        - streamlit_shared
+    identifier:
+      name: ''
+      database: COURSE_REPO
+      schema: PUBLIC
+mixins:
+  streamlit_shared:
+    title: streamlits
+    query_warehouse: COMPUTE_WH
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    artifact_repositories:
+      - SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY
+    main_file: app.py
+    artifacts:
+      - pyproject.toml
+      - app.py
+      - .streamlit/config.toml
